@@ -117,24 +117,37 @@
   色: `--bg --surface --fg --muted --border --accent --accent-fg --accent-soft --mark --code-bg --code-fg`
   書体: `--font-body --font-heading --font-mono`
   形・幅: `--radius --radius-lg --content-width --prose-width --shadow`
-- 配色モードに dark を含む場合は、最上位の `@media (prefers-color-scheme: dark)` の `:root` で色の11トークンを再定義してください（レシピに含まれています）。
+- 配色モードに dark を含む場合は、最上位の `@media (prefers-color-scheme: dark)` の `:root` で色の11トークンを再定義してください（レシピに含まれています）。light のみの場合は、ダーク用のブロックは書かないでください。
+- `--accent` を好きな色に変えた場合は、`--accent-soft` もその色の同系の淡色に寄せると統一感が出ます（バッジや注意書きの地色に使われます）。変えた場合は両方のコントラストを確かめてください。
 - 部品の見た目は、次のセクション順で書いてください: ヘッダーとナビ → トップ → 記事一覧（カード） → 記事詳細と本文 → 本文の部品（目次・注意書き・タブ・図表・カード・FAQ・ギャラリー・添付・関連記事） → ドキュメント表示 → 検索と404 → フッター → 狭い画面への対応。
-- セレクタに使えるのは公開クラスだけです。主なもの:
-  `.site-header .header-inner .site-title .search-form .category-nav .site-menu .site-footer .container`
-  `.page-title .lead .empty .meta .badge .breadcrumb .pagination .page-status`
-  `.card-grid .card .card-media .card-body .card-title .card-excerpt`
-  `.article .article-header .article-title .hero .toc .toc-title .prose .author .scholarly-meta`
-  `.attachments .attachment-cards .attachment-card .related-articles .related-article-grid .related-article-card`
-  `.page .front-hero .front-cards .front-card .front-news .front-gallery .photo-gallery .masonry-grid .gallery-item`
-  `.callout .doc-tabs .doc-tab .doc-cards .doc-card .doc-cta .doc-faq .doc-faq-item .mermaid-diagram .math-display`
-  `.doc-layout .doc-main .doc-sidebar .doc-pager .search-hits .search-hit .snippet .result-count .not-found`
+- セレクタに使えるのは公開クラスだけです。次が完全な一覧で、この一覧にないクラスは使えません（クラス名を推測で作らないでください）:
+  `.article .article-header .article-title .attachment-card .attachment-cards .attachment-meta`
+  `.attachment-name .attachment-type .attachments .attachments-title .author .badge`
+  `.breadcrumb .callout .callout-body .callout-caution .callout-important .callout-note`
+  `.callout-tip .callout-title .callout-warning .card .card-body .card-excerpt`
+  `.card-grid .card-grid--list .card-grid--magazine .card-media .card-title .category-nav`
+  `.container .disabled .doc-card .doc-cards .doc-cta .doc-cta-actions`
+  `.doc-cta-body .doc-faq .doc-faq-a .doc-faq-item .doc-faq-q .doc-layout`
+  `.doc-main .doc-pager .doc-pager-label .doc-pager-link .doc-pager-next .doc-pager-prev`
+  `.doc-pager-title .doc-sidebar .doc-sidebar-collapsible .doc-sidebar-links .doc-sidebar-nav .doc-sidebar-summary`
+  `.doc-sidebar-title .doc-tab .doc-tab-list .doc-tab-panel .doc-tab-title .doc-tabs`
+  `.empty .front-card .front-card-body .front-card-excerpt .front-card-media .front-card-title`
+  `.front-cards .front-gallery .front-hero .front-hero--centered .front-hero--split .front-news`
+  `.front-news-more .gallery-count .gallery-item .gallery-more .gallery-more-button .header-inner`
+  `.hero .lead .masonry-grid .math-display .math-inline`
+  `.mermaid .mermaid-diagram .meta .not-found .page .page-status`
+  `.page-title .pagination .photo-gallery .prose .related-article-body .related-article-card`
+  `.related-article-grid .related-article-media .related-articles .result-count .scholarly-meta .search-form`
+  `.search-form-large .search-hit .search-hits .site-footer .site-header .site-header--centered`
+  `.site-header--minimal .site-menu .site-title .snippet .toc .toc-title`
+- 状態は属性セレクタで表します: 現在地は `[aria-current="page"]`、タブの選択中は `[aria-selected="true"]`、ページネーションの無効状態は `.disabled` です。
 - `h1`・`a`・`code` などの要素名を単独のセレクタにしないでください（`.prose h2` のように公開クラスの下に置きます）。
 - ヒーローのボタン（`.front-hero-btn`）は公開クラスではありません。触らないでください（本体の既定の見た目で表示されます）。
-- 一覧カードの中の `.badge` は横幅いっぱいに伸びることがあります。`.card .badge { align-self: flex-start }` を入れてください。画像のないカードの余白には `.card-media { background: var(--accent-soft) }` が馴染みます。
+- 一覧カードの中の `.badge` は横幅いっぱいに伸びることがあります。`.card .badge { align-self: flex-start }` を入れてください。画像のないカードの余白には `.card-media, .front-card-media, .related-article-media { background: var(--accent-soft) }` が馴染みます。
 - ヘッダーが minimal のときは検索ボタンが潰れることがあります。`.search-form button { white-space: nowrap; flex: none }` を入れてください。
 - ジャンルがドキュメント以外でも、ドキュメント表示と本文の部品には最低限の見た目を付けてください（テーマを替えた人の記事が無地にならないためです）。
 - 禁止事項: `@import`、`@layer`、`color-scheme` プロパティ、外部URL（`http:`、`https:`、`//` で始まるもの）、JavaScript、絵文字。本文やメニューを `display: none` で隠すことも禁止です。
-- 文字と背景のコントラストは WCAG AA（4.5:1 以上）を守ってください。レシピの値は検証済みです。`--accent` を変えた場合は、`--bg`・`--surface`・`--accent-fg` との組み合わせを確かめてください。
+- 文字と背景のコントラストは WCAG AA（4.5:1 以上）を守ってください。レシピの値は検証済みです。`--accent` を変えた場合は、`--bg`・`--surface`・`--accent-fg` との組み合わせを確かめてください。コントラスト比は各色の相対輝度から計算します（明るい方＋0.05 を暗い方＋0.05 で割る）。目分量ではなく、必ず計算して確かめてください。
 
 ### 出力の形式
 
