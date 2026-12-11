@@ -30,6 +30,8 @@
 - 画像・フォントは `assets/` に置き、`url("assets/...")` の相対パスで参照する。配信できる拡張子のみ: css / png / jpg / jpeg / gif / webp / avif / svg / ico / woff / woff2 / ttf / otf。
 - セレクタは公開クラスとその子孫だけ（許可一覧は `tools/allowed_classes.txt`）。`h1`・`a`・`code` などの素の要素を単独で選ばない（`.prose h2` の形にする）。本文内の作者定義クラスは `.prose` の下でのみ追加可。
 - 触らない: `.skip-link`、`.visually-hidden`、`.theme-preview-*`、`.cms-lightbox*`。`display: none` で本文・メニュー・検索欄を隠さない。タブの `hidden` 要素を表示し直さない。
+- `.front-hero-btn` と `.front-hero-actions` はテンプレートで使われるが公開クラスではない。テーマからは触れない（本体の既定スタイルで表示される）。
+- minimal ヘッダーでは検索フォームが狭く、検索ボタンが潰れることがある。`.search-form button` に `white-space: nowrap; flex: none` を入れておくと安全。
 - 色はなるべくトークン経由で書く。テーマ独自の色が要るときは `--<テーマID>-...` という接頭辞のカスタムプロパティを `:root` に足す。
 - 絵文字は使わない（全ファイル共通）。全体で10MB未満、ファイル500個以下。
 

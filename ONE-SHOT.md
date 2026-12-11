@@ -129,6 +129,9 @@
   `.callout .doc-tabs .doc-tab .doc-cards .doc-card .doc-cta .doc-faq .doc-faq-item .mermaid-diagram .math-display`
   `.doc-layout .doc-main .doc-sidebar .doc-pager .search-hits .search-hit .snippet .result-count .not-found`
 - `h1`・`a`・`code` などの要素名を単独のセレクタにしないでください（`.prose h2` のように公開クラスの下に置きます）。
+- ヒーローのボタン（`.front-hero-btn`）は公開クラスではありません。触らないでください（本体の既定の見た目で表示されます）。
+- 一覧カードの中の `.badge` は横幅いっぱいに伸びることがあります。`.card .badge { align-self: flex-start }` を入れてください。画像のないカードの余白には `.card-media { background: var(--accent-soft) }` が馴染みます。
+- ヘッダーが minimal のときは検索ボタンが潰れることがあります。`.search-form button { white-space: nowrap; flex: none }` を入れてください。
 - ジャンルがドキュメント以外でも、ドキュメント表示と本文の部品には最低限の見た目を付けてください（テーマを替えた人の記事が無地にならないためです）。
 - 禁止事項: `@import`、`@layer`、`color-scheme` プロパティ、外部URL（`http:`、`https:`、`//` で始まるもの）、JavaScript、絵文字。本文やメニューを `display: none` で隠すことも禁止です。
 - 文字と背景のコントラストは WCAG AA（4.5:1 以上）を守ってください。レシピの値は検証済みです。`--accent` を変えた場合は、`--bg`・`--surface`・`--accent-fg` との組み合わせを確かめてください。
