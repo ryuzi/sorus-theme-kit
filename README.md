@@ -1,2 +1,42 @@
-# sorus-theme-kit
-A kit for making SORUS CMS themes with a generative AI in one shot: a self-contained prompt (ONE-SHOT.md), verified design recipes, a validator, and three sample themes (blog / documentation / portfolio).
+# SORUS テーマ制作キット
+
+SORUS（Go製CMS）の見た目＝テーマを、生成AIで「なるべく一発で」作るためのキットです。
+プログラミングの知識は要りません。要るのは、普段使っている生成AIと、自分の SORUS だけです。
+
+## 初心者の方へ（作り方）
+
+1. このリポジトリの [`ONE-SHOT.md`](ONE-SHOT.md) を開き、中身を丸ごとコピーして、生成AI（ChatGPT・Claude・Gemini など）のチャットに貼り付けます。
+2. 生成AIが最大で3つだけ質問します（ジャンル／雰囲気を一言／配色）。分かる範囲で答えれば十分で、迷ったら「おまかせ」で構いません。
+3. 生成AIがテーマを作ります。
+   - SORUS の MCP が接続されている生成AIなら、そのまま「私のサイトに適用して」と言えば、取り込みから適用まで生成AIが行います。
+   - そうでない場合は、生成AIが出した `theme.json` と `theme.css` をフォルダに入れて Zip にし、SORUS の管理画面「設定 > 外観 > テーマ > 独自テーマの追加」から取り込みます。
+
+## 作例（samples/）
+
+ONE-SHOT.md で作れるテーマの作例が3つ入っています。フォルダごと Zip にすれば、そのまま取り込めます。
+
+| 作例 | ジャンル | 雰囲気 |
+| :--- | :--- | :--- |
+| [`samples/washi-blog`](samples/washi-blog) | ブログ | 和紙のように落ち着いた |
+| [`samples/clear-docs`](samples/clear-docs) | ドキュメント | 研究ノートのように端正に |
+| [`samples/mono-portfolio`](samples/mono-portfolio) | ポートフォリオ | 作品集らしく静かに |
+
+## 構成
+
+| ファイル | 役割 |
+| :--- | :--- |
+| `ONE-SHOT.md` | 初心者の入口。生成AIに貼るだけの自己完結の指示文 |
+| `PROMPT.md` | リポジトリの中で作業する生成AI向けの指示文 |
+| `AGENTS.md` | 制作する生成AIが従うルール集（SORUSのテーマ仕様の凝縮） |
+| `recipes.md` | ジャンル別の検証済みトークンセット（色を発明させないためのもの） |
+| `tools/validate.py` | 検証スクリプト。仕様違反とコントラスト不足を判定する |
+| `samples/` | 作例テーマ3つ |
+| `NOTES.md` | 制作と改善の記録 |
+
+検証の実行例:
+
+```sh
+python3 tools/validate.py samples/washi-blog
+```
+
+仕様の正本は SORUS 本体の `docs/theme_development_spec.md`（ryuzi/sorus）です。このキットと食い違う場合は仕様書が正です。

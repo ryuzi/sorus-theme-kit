@@ -1,0 +1,181 @@
+/* Washi Blog — tokens from the kit recipe (recipes.md). Component sections start empty by design. */
+
+:root {
+  --bg: #fbf8f1; --surface: #ffffff; --fg: #2b2a27; --muted: #6b655d; --border: #e4ded2;
+  --accent: #8a4b2a; --accent-fg: #ffffff; --accent-soft: #f5e9dc; --mark: #f6e27a;
+  --code-bg: #2b2a27; --code-fg: #f3efe6;
+  --font-body: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --font-heading: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --radius: 4px; --radius-lg: 8px; --content-width: 1080px; --prose-width: 720px;
+  --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a17; --surface: #252420; --fg: #ece8df; --muted: #a39d93; --border: #3a372f;
+    --accent: #e0a27f; --accent-fg: #1b1a17; --accent-soft: #3a2a20; --mark: #6b5a16;
+    --code-bg: #111010; --code-fg: #ece8df;
+  }
+}
+
+/* 3. Header and navigation --------------------------------------- */
+.site-header { }
+.header-inner { }
+.site-title { }
+.search-form { }
+.search-form input { }
+.search-form button { }
+.category-nav { }
+.category-nav a { }
+.category-nav a[aria-current="page"] { }
+.site-menu { }
+
+/* 4. Front page --------------------------------------------------- */
+.page-title { }
+.lead { }
+.front-hero { }
+.front-hero--centered { }
+.front-hero--split { }
+.front-cards { }
+.front-card { }
+.front-card-media { }
+.front-card-body { }
+.front-card-title { }
+.front-card-excerpt { }
+.front-news { }
+.front-news-more { }
+.front-gallery { }
+
+/* 5. Article lists ------------------------------------------------ */
+.card-grid { }
+.card-grid--list { }
+.card-grid--magazine { }
+.card { }
+.card-media { }
+.card-body { }
+.card-title { }
+.card-excerpt { }
+.badge { }
+.meta { }
+.pagination { }
+.pagination a { }
+.pagination .disabled { }
+.page-status { }
+.empty { }
+
+/* 6. Article detail and prose ------------------------------------- */
+.breadcrumb { }
+.breadcrumb ol { }
+.breadcrumb a { }
+.article { }
+.page { }
+.article-header { }
+.article-title { }
+.author { }
+.scholarly-meta { }
+.hero { }
+.toc { }
+.toc-title { }
+.toc ul { }
+.toc li { }
+.prose { }
+.prose h2 { }
+.prose h3 { }
+.prose h4 { }
+.prose p { }
+.prose a { }
+.prose ul { }
+.prose ol { }
+.prose blockquote { }
+.prose pre { }
+.prose code { }
+.prose :not(pre) > code { }
+.prose table { }
+.prose th { }
+.prose td { }
+.prose img { }
+.prose mark { }
+
+/* 7. Prose components ---------------------------------------------- */
+.callout { }
+.callout-note { }
+.callout-tip { }
+.callout-important { }
+.callout-warning { }
+.callout-caution { }
+.callout-title { }
+.callout-body { }
+.doc-tabs { }
+.doc-tab-list { }
+.doc-tab { }
+.doc-tab[aria-selected="true"] { }
+.doc-tab-panel { }
+.doc-tab-title { }
+.mermaid { }
+.mermaid-diagram { }
+.math-inline { }
+.math-display { }
+.doc-cards { }
+.doc-card { }
+.doc-cta { }
+.doc-cta-body { }
+.doc-cta-actions { }
+.doc-cta-actions a { }
+.doc-faq { }
+.doc-faq-item { }
+.doc-faq-item[open] { }
+.doc-faq-q { }
+.doc-faq-a { }
+.photo-gallery { }
+.masonry-grid { }
+.gallery-item { }
+.gallery-item img { }
+.gallery-item figcaption { }
+.attachments { }
+.attachments-title { }
+.attachment-cards { }
+.attachment-card { }
+.attachment-type { }
+.attachment-name { }
+.attachment-meta { }
+.related-articles { }
+.related-article-grid { }
+.related-article-card { }
+.related-article-media { }
+.related-article-body { }
+
+/* 8. Documentation view (doc_nav / front_sidebar themes) ----------- */
+.doc-layout { }
+.doc-main { }
+.doc-sidebar { }
+.doc-sidebar-collapsible { }
+.doc-sidebar-summary { }
+.doc-sidebar-nav { }
+.doc-sidebar-title { }
+.doc-sidebar-links { }
+.doc-pager { }
+.doc-pager-link { }
+.doc-pager-prev { }
+.doc-pager-next { }
+.doc-pager-label { }
+.doc-pager-title { }
+
+/* 9. Search and 404 ------------------------------------------------- */
+.search-form-large { }
+.result-count { }
+.search-hits { }
+.search-hit { }
+.snippet { }
+.snippet mark { }
+.not-found { }
+
+/* 10. Footer --------------------------------------------------------- */
+.site-footer { }
+.site-footer p { }
+.site-footer a { }
+
+/* 11. Narrow screens -------------------------------------------------- */
+@media (max-width: 720px) {
+  .card-grid { }
+  .doc-layout { }
+}

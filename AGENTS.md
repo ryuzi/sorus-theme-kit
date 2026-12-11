@@ -1,0 +1,49 @@
+# AGENTS.md — SORUSテーマ制作キット（作業ルール）
+
+このファイルは、テーマのリポジトリで作業する生成AI向けのルール集。
+正本は SORUS 本体の `docs/theme_development_spec.md`（ryuzi/sorus）。食い違いがあれば仕様書と本体コードが正。
+
+## 作るもの
+
+- `theme.json` と `theme.css` の2ファイルだけがテーマ本体。任意で `assets/`（画像・フォント）、`README.md`、`LICENSE`。
+- JS・HTMLは作らない。テーマはCSSのみ。
+
+## theme.json の規則
+
+- 書ける項目は `name` / `description` / `color_scheme` / `order` / `layout` の5つだけ。1つでも余分があると取り込み拒否（`version` や `author` も不可）。
+- `name` と `description` は `{"ja": ..., "en": ...}`。両言語とも必ず書く。
+- `color_scheme` は `"light"` / `"dark"` / `"light dark"` のいずれか。
+- `order` は 100 以上（標準テーマは 10〜40）。
+- `layout` の許可値:
+  - `header_style`: `inline` / `centered` / `minimal`
+  - `hero_layout`: `stacked` / `centered` / `split`
+  - `article_list`: `grid` / `list` / `magazine`
+  - `doc_nav`: `true` / `false`（ドキュメント向けテーマだけ true）
+  - `front_sidebar`: `true` / `false`
+- テーマID（= リポジトリ名）は `^[a-z0-9][a-z0-9_-]{0,40}$`。標準テーマのID（modern / tech / news / portal / portfolio）は使わない。
+
+## theme.css の規則
+
+- `:root` で19トークンをすべて定義する。色11: `--bg --surface --fg --muted --border --accent --accent-fg --accent-soft --mark --code-bg --code-fg`／書体3: `--font-body --font-heading --font-mono`／形・幅5: `--radius --radius-lg --content-width --prose-width --shadow`。
+- `color_scheme` に dark を含むなら、最上位の `@media (prefers-color-scheme: dark)` の `:root` で色11を再定義する。
+- 禁止: `@import`、`@layer`、`color-scheme` プロパティ、`http:` / `https:` / `//` で始まるURL（コメント以外）、`expression()`、`behavior`。
+- 画像・フォントは `assets/` に置き、`url("assets/...")` の相対パスで参照する。配信できる拡張子のみ: css / png / jpg / jpeg / gif / webp / avif / svg / ico / woff / woff2 / ttf / otf。
+- セレクタは公開クラスとその子孫だけ（許可一覧は `tools/allowed_classes.txt`）。`h1`・`a`・`code` などの素の要素を単独で選ばない（`.prose h2` の形にする）。本文内の作者定義クラスは `.prose` の下でのみ追加可。
+- 触らない: `.skip-link`、`.visually-hidden`、`.theme-preview-*`、`.cms-lightbox*`。`display: none` で本文・メニュー・検索欄を隠さない。タブの `hidden` 要素を表示し直さない。
+- 色はなるべくトークン経由で書く。テーマ独自の色が要るときは `--<テーマID>-...` という接頭辞のカスタムプロパティを `:root` に足す。
+- 絵文字は使わない（全ファイル共通）。全体で10MB未満、ファイル500個以下。
+
+## 制作の進め方（キットの標準手順）
+
+1. `recipes.md` のジャンル別主レシピからトークンを決める。色をゼロから発明しない。変える場合も最初は `--accent` だけ。
+2. `skeleton/` の骨格に沿って `theme.json` を確定する（layout はジャンルの推奨値が既定）。
+3. `theme.css` を骨格のセクション順に、部品単位で書く。
+4. `python3 tools/validate.py .` を実行し、エラーがゼロになるまで直す。警告も原則つぶす。
+5. SORUS のプレビューで、トップ／記事一覧／記事詳細（目次・コード・表・引用入り）を、ライト／ダーク × モバイル／デスクトップで目視確認する。
+6. 詰まった点・直した点は、このリポジトリの `NOTES.md` に1行ずつ記録する（キット改善の材料になる）。
+
+## 品質の基準
+
+- コントラストは WCAG AA（本文 4.5:1 以上）をライト／ダーク両方で満たす。検証スクリプトが自動判定する。
+- 均質な「AIっぽい」見た目（白背景＋紫グラデーション＋角丸大きめ＋汎用サンセリフ）に寄せない。ジャンルのレシピの方向（ブログ=明朝と紙色、ドキュメント=密度と等幅、ポートフォリオ=モノクロと余白）を守る。
+- 状態の端まで面倒を見る: 画像なしカード、目次なし記事、抜粋なし、検索結果ゼロ、404、長いタイトル、英語ページ。

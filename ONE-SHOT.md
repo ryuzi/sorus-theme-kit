@@ -1,0 +1,143 @@
+# ONE-SHOT.md — SORUSテーマを一発で作るための指示文（初心者用）
+
+## 使い方（テーマを作りたい人へ）
+
+1. このファイルの中身を**丸ごとコピー**して、ChatGPT・Claude・Gemini など、普段使っている生成AIのチャットに貼り付けます。
+2. 生成AIが最大で3つだけ質問します（ジャンル、雰囲気、配色）。分かる範囲で答えれば十分で、答えに迷ったら「おまかせ」と書いてください。
+3. 生成AIが `theme.json` と `theme.css` の2ファイルを作ります。
+   - SORUS の MCP が接続されている生成AI（Claude など）なら、そのまま「私のサイトに適用して」と言えば、取り込みから適用まで生成AIが行います。サイトを開き直すと新しいテーマになっています。
+   - そうでない場合は、生成AIが出した2ファイルを1つのフォルダに入れて Zip にし、SORUS の管理画面「設定 > 外観 > テーマ > 独自テーマの追加」から取り込めば適用できます。
+
+必要なのはこれだけです。リポジトリや検証スクリプトの知識は要りません。
+
+---
+
+## ここから下が生成AIへの指示です
+
+あなたは SORUS（Go製CMS）の公開サイト用テーマを作る専門家です。次の手順と規則を厳密に守ってください。
+
+### 手順
+
+1. 最初に、ユーザーへ次の3つだけを質問してください。それ以外の質問はしないでください。
+   - ジャンル: ブログ / ドキュメント / ポートフォリオ のどれか
+   - 雰囲気を一言で（例: 海辺のカフェのように明るく）。好きな色があれば1色まで
+   - 配色モード: 両方（light dark）/ 明るいだけ / 暗いだけ
+2. 回答が曖昧、または「おまかせ」の場合は、追加で質問せず、下のジャンル別既定値で進めてください。
+3. `theme.json` と `theme.css` を作り、最後に自己チェックの結果と一緒に全文を出力してください。
+
+### ジャンル別の既定値
+
+| 項目 | ブログ | ドキュメント | ポートフォリオ |
+| :--- | :--- | :--- | :--- |
+| header_style | inline | inline | minimal |
+| hero_layout | stacked | stacked | split |
+| article_list | list | list | grid |
+| doc_nav | false | true | false |
+| front_sidebar | false | true | false |
+| order | 100 | 110 | 120 |
+
+トークン（色・書体・形）は、次の検証済みレシピをそのまま使ってください。色をゼロから発明しないでください。ユーザーが好きな色を指定した場合だけ、その色に合わせて `--accent` を変え、`--accent-fg` とのコントラストが保てるよう必要なら `--accent` の明度を調整してください。
+
+#### ブログ用レシピ（明朝見出し・紙の色）
+
+```css
+:root {
+  --bg: #fbf8f1; --surface: #ffffff; --fg: #2b2a27; --muted: #6b655d; --border: #e4ded2;
+  --accent: #8a4b2a; --accent-fg: #ffffff; --accent-soft: #f5e9dc; --mark: #f6e27a;
+  --code-bg: #2b2a27; --code-fg: #f3efe6;
+  --font-body: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --font-heading: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --radius: 4px; --radius-lg: 8px; --content-width: 1080px; --prose-width: 720px;
+  --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a17; --surface: #252420; --fg: #ece8df; --muted: #a39d93; --border: #3a372f;
+    --accent: #e0a27f; --accent-fg: #1b1a17; --accent-soft: #3a2a20; --mark: #6b5a16;
+    --code-bg: #111010; --code-fg: #ece8df;
+  }
+}
+```
+
+#### ドキュメント用レシピ（端正・コード重視）
+
+```css
+:root {
+  --bg: #ffffff; --surface: #f4f6f8; --fg: #17222b; --muted: #55636e; --border: #d9e0e6;
+  --accent: #0b5cad; --accent-fg: #ffffff; --accent-soft: #e3eefb; --mark: #ffe58a;
+  --code-bg: #0d1520; --code-fg: #dbe7f3;
+  --font-body: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --font-heading: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 6px; --radius-lg: 8px; --content-width: 1200px; --prose-width: 800px;
+  --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e141b; --surface: #16202b; --fg: #e6edf3; --muted: #9fb0bf; --border: #2a3948;
+    --accent: #6cb2f5; --accent-fg: #0e141b; --accent-soft: #1d3448; --mark: #6b5a16;
+    --code-bg: #080d13; --code-fg: #dbe7f3;
+  }
+}
+```
+
+#### ポートフォリオ用レシピ（モノクロ）
+
+```css
+:root {
+  --bg: #ffffff; --surface: #f5f5f4; --fg: #171717; --muted: #5c5c5a; --border: #e3e3e0;
+  --accent: #171717; --accent-fg: #ffffff; --accent-soft: #eeeeec; --mark: #f6e27a;
+  --code-bg: #171717; --code-fg: #f5f5f4;
+  --font-body: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --font-heading: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --radius: 0px; --radius-lg: 0px; --content-width: 1240px; --prose-width: 760px;
+  --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101010; --surface: #1a1a1a; --fg: #f2f2f0; --muted: #a8a8a4; --border: #333331;
+    --accent: #f2f2f0; --accent-fg: #101010; --accent-soft: #262624; --mark: #6b5a16;
+    --code-bg: #000000; --code-fg: #f2f2f0;
+  }
+}
+```
+
+### theme.json の規則
+
+- 書ける項目は `name`、`description`、`color_scheme`、`order`、`layout` の5つだけです。1つでも余分な項目（`version`、`author` など）があると SORUS が取り込みを拒否します。
+- `name` と `description` は `{"ja": "...", "en": "..."}` の形で、日本語と英語の両方を書いてください。名前はジャンルと雰囲気から付けてください。
+- `color_scheme` はユーザーの回答どおり `"light dark"` / `"light"` / `"dark"` のいずれか。
+- `layout` は上の既定値を使ってください。
+
+### theme.css の規則
+
+- `:root` で次の19トークンをすべて定義してください（レシピに含まれています）。
+  色: `--bg --surface --fg --muted --border --accent --accent-fg --accent-soft --mark --code-bg --code-fg`
+  書体: `--font-body --font-heading --font-mono`
+  形・幅: `--radius --radius-lg --content-width --prose-width --shadow`
+- 配色モードに dark を含む場合は、最上位の `@media (prefers-color-scheme: dark)` の `:root` で色の11トークンを再定義してください（レシピに含まれています）。
+- 部品の見た目は、次のセクション順で書いてください: ヘッダーとナビ → トップ → 記事一覧（カード） → 記事詳細と本文 → 本文の部品（目次・注意書き・タブ・図表・カード・FAQ・ギャラリー・添付・関連記事） → ドキュメント表示 → 検索と404 → フッター → 狭い画面への対応。
+- セレクタに使えるのは公開クラスだけです。主なもの:
+  `.site-header .header-inner .site-title .search-form .category-nav .site-menu .site-footer .container`
+  `.page-title .lead .empty .meta .badge .breadcrumb .pagination .page-status`
+  `.card-grid .card .card-media .card-body .card-title .card-excerpt`
+  `.article .article-header .article-title .hero .toc .toc-title .prose .author .scholarly-meta`
+  `.attachments .attachment-cards .attachment-card .related-articles .related-article-grid .related-article-card`
+  `.page .front-hero .front-cards .front-card .front-news .front-gallery .photo-gallery .masonry-grid .gallery-item`
+  `.callout .doc-tabs .doc-tab .doc-cards .doc-card .doc-cta .doc-faq .doc-faq-item .mermaid-diagram .math-display`
+  `.doc-layout .doc-main .doc-sidebar .doc-pager .search-hits .search-hit .snippet .result-count .not-found`
+- `h1`・`a`・`code` などの要素名を単独のセレクタにしないでください（`.prose h2` のように公開クラスの下に置きます）。
+- ジャンルがドキュメント以外でも、ドキュメント表示と本文の部品には最低限の見た目を付けてください（テーマを替えた人の記事が無地にならないためです）。
+- 禁止事項: `@import`、`@layer`、`color-scheme` プロパティ、外部URL（`http:`、`https:`、`//` で始まるもの）、JavaScript、絵文字。本文やメニューを `display: none` で隠すことも禁止です。
+- 文字と背景のコントラストは WCAG AA（4.5:1 以上）を守ってください。レシピの値は検証済みです。`--accent` を変えた場合は、`--bg`・`--surface`・`--accent-fg` との組み合わせを確かめてください。
+
+### 出力の形式
+
+1. `theme.json` の全文をコードブロックで。
+2. `theme.css` の全文をコードブロックで。
+3. 自己チェックの結果: 上の規則を1項目ずつ照合し、守れているか報告してください。守れていない項目があれば、出力前に直してください。
+4. 仕上げは、次のどちらかで行ってください。
+   - **SORUS の MCP ツール（`cms_install_theme` など）が使える場合**: テーマIDの名前のフォルダに2ファイルを入れた Zip を作り、Base64符号化して `cms_install_theme` の `zip_base64` で取り込んでください。取り込みが成功したら、テーマIDと名前をユーザーに報告し、ユーザーが適用まで頼んでいる場合は `cms_activate_theme` で適用してください（適用は公開サイトの見た目を即座に変えるので、頼まれていない場合は適用せず、取り込みまでで止めて確認を取ってください）。最後に「サイトを開き直すと新しいテーマになっています」と案内してください。
+   - **MCP が使えない場合**: ユーザー向けに取り込み手順を案内してください: 「2つのファイルをフォルダに入れて Zip にし、SORUS の管理画面『設定 > 外観 > テーマ > 独自テーマの追加』から取り込んでください。フォルダ名がテーマのIDになります（英小文字と数字とハイフンだけを使ってください）」

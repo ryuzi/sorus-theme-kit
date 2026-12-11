@@ -1,0 +1,19 @@
+{
+  "name": {
+    "ja": "クリア・ドキュメント",
+    "en": "Clear Docs"
+  },
+  "description": {
+    "ja": "情報密度とコードの読みやすさを優先し、サイドバーで階層をたどれるドキュメントテーマ",
+    "en": "A documentation theme that favours information density and code readability, with a sidebar for the page hierarchy."
+  },
+  "color_scheme": "light dark",
+  "order": 110,
+  "layout": {
+    "header_style": "inline",
+    "hero_layout": "stacked",
+    "article_list": "list",
+    "doc_nav": true,
+    "front_sidebar": true
+  }
+}
