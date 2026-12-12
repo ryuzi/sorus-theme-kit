@@ -275,7 +275,11 @@ def check_css(theme_dir: Path, data, allowed_classes: set[str]):
     for m in re.finditer(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", css):
         ref = m.group(1).strip()
         if ref.startswith("data:"):
-            warn(f"theme.css: data: URL used ({ref[:40]}...) - assets/ files are recommended")
+            # SVG data URIs (filters, small graphics) are an official technique
+            # (spec section 4/6, decided 2026-12-12). Other data URIs bloat the
+            # stylesheet, so they still earn a warning.
+            if not ref.startswith("data:image/svg+xml"):
+                warn(f"theme.css: non-SVG data: URL used ({ref[:40]}...) - prefer assets/ files; SVG data URIs are fine")
             continue
         if not ref.startswith("assets/"):
             err(f"theme.css: url({ref}) must be a relative assets/... path")

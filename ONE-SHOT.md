@@ -161,6 +161,7 @@
 
 - 本文が読めることだけは守ってください: 本文の行間は 1.8 前後、文字と背景のコントラストは AA 以上、本文は 1rem 以上。
 - それ以外の様式（色の使い方、装飾、見出しの扱い、技法の数や組み合わせ）は自由に決めてください。この指示書は様式を規定しません。あなたの考える、そのジャンルらしい一番良い見た目を作ってください。
+- **CSSの引き出しは広い。** 色・書体・罫だけで設計しないこと。仕様の範囲でも、グラデーション（地・文字への background-clip）、mix-blend-mode での写真と文字の重ね、輪郭文字（-webkit-text-stroke）、縦書き（writing-mode）、回転・ずらし（transform）、clip-path の切り欠き、filter での写真の白黒化・デュオトーン、mask のフェード、@keyframes の小さな動き、position: sticky、:nth-child のリズム、疑似要素の大きな装飾文字、data: URL の SVG フィルタ（紙質感・ゆがみ。本体仕様 §4 で公式の手段）、などが使える。加えて土台のテクニックとして、text-wrap: balance（見出し）/ pretty（本文）、color-mix() でトークンから階調を体系的に作ること（16進数を手で増やさない）、グラデーションで作る文様（青海波・市松・網点。写真がなくても面が作れる）、@supports による段階的強化（基本形を先に書き、対応ブラウザだけ強める）、組版の細部（font-feature-settings の等幅数字、line-break: strict、下線のオフセットと太さ）、:has() で子の状態から親を変えること、も標準装備として使う。文様と color-mix の実例は作例 `samples/overlap` と同じ作法で各テーマに落とせる（実証テーマ pattern-proof）。引き出しの多さが表現の上限を決める。作例 `samples/overlap` が束ねた実例。
 
 ### theme.css の規則
 
@@ -182,18 +183,19 @@
   `.doc-main .doc-pager .doc-pager-label .doc-pager-link .doc-pager-next .doc-pager-prev`
   `.doc-pager-title .doc-sidebar .doc-sidebar-collapsible .doc-sidebar-links .doc-sidebar-nav .doc-sidebar-summary`
   `.doc-sidebar-title .doc-tab .doc-tab-list .doc-tab-panel .doc-tab-title .doc-tabs`
+  `.footer-sitemap .footer-sitemap-col .footer-sitemap-heading .footer-sitemap-inner .footer-sitemap-links`
   `.empty .front-card .front-card-body .front-card-excerpt .front-card-media .front-card-title`
-  `.front-cards .front-gallery .front-hero .front-hero--centered .front-hero--split .front-news`
-  `.front-news-more .gallery-count .gallery-item .gallery-more .gallery-more-button .header-inner`
-  `.hero .lead .masonry-grid .math-display .math-inline`
-  `.mermaid .mermaid-diagram .meta .not-found .page .page-status`
+  `.front-cards .front-gallery .front-hero .front-hero--centered .front-hero--split .front-hero-actions .front-hero-btn .front-hero-btn--secondary .front-news`
+  `.front-news-more .gallery-count .gallery-item .gallery-more .gallery-more-button .has-submenu .header-inner`
+  `.hero .is-current-parent .lead .masonry-grid .math-display .math-inline`
+  `.mermaid .mermaid-diagram .meta .nav-toggle .nav-toggle-icon .nav-toggle-label .not-found .page .page-status`
   `.page-title .pagination .photo-gallery .prose .related-article-body .related-article-card`
   `.related-article-grid .related-article-media .related-articles .result-count .scholarly-meta .search-form`
   `.search-form-large .search-hit .search-hits .site-footer .site-header .site-header--centered`
-  `.site-header--minimal .site-menu .site-title .snippet .toc .toc-title`
+  `.site-header--minimal .site-menu .site-submenu .site-title .snippet .submenu-caret .submenu-toggle .submenu-toggle-label .toc .toc-title`
 - 状態は属性セレクタで表します: 現在地は `[aria-current="page"]`、タブの選択中は `[aria-selected="true"]`、ページネーションの無効状態は `.disabled` です。
 - `h1`・`a`・`code` などの要素名を単独のセレクタにしないでください（`.prose h2` のように公開クラスの下に置きます）。
-- ヒーローのボタン（`.front-hero-btn`）は公開クラスではありません。触らないでください（本体の既定の見た目で表示されます）。
+- ヒーローのボタン（`.front-hero-btn`、副ボタンは `.front-hero-btn--secondary`、並びは `.front-hero-actions`）も公開クラスです。通常の部品と同じように見た目を変えられます。
 - 一覧カードの中の `.badge` は横幅いっぱいに伸びることがあります。`.card .badge { align-self: flex-start }` を入れてください。画像のないカードの余白には `.card-media, .front-card-media, .related-article-media { background: var(--accent-soft) }` が馴染みます。
 - ヘッダーが minimal のときは検索ボタンが潰れることがあります。`.search-form button { white-space: nowrap; flex: none }` を入れてください。
 - ヘッダーが centered のとき、古い SORUS では検索フォームが縦に大きく伸びることがあります（本体側で修正済み）。伸びる場合は `.search-form input` と `.search-form button` に `height: 40px` を固定してください。

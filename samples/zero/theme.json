@@ -1,0 +1,7 @@
+{
+  "name": {"ja": "ゼロ", "en": "Zero"},
+  "description": {"ja": "シュプレマティズムの構成で組む、平面と色面のテーマ。", "en": "A Suprematist composition of planes and color fields."},
+  "color_scheme": "light dark",
+  "order": 100,
+  "layout": {"header_style": "minimal", "hero_layout": "split", "article_list": "grid", "doc_nav": false, "front_sidebar": false}
+}

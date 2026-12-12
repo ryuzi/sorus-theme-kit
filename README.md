@@ -13,7 +13,7 @@ SORUS（Go製CMS）の見た目＝テーマを、生成AIで「なるべく一�
 
 ## 作例（samples/）
 
-ONE-SHOT.md で作れるテーマの作例が9つ入っています。フォルダごと Zip にすれば、そのまま取り込めます。
+ONE-SHOT.md で作れるテーマの作例が12つ入っています。フォルダごと Zip にすれば、そのまま取り込めます。
 
 | 作例 | ジャンル | 雰囲気 |
 | :--- | :--- | :--- |
@@ -26,6 +26,9 @@ ONE-SHOT.md で作れるテーマの作例が9つ入っています。フォル�
 | [`samples/cafe`](samples/cafe) | 店舗（カフェ） | クリームとコーヒー色で、温かさを設計する |
 | [`samples/graphic`](samples/graphic) | 見せる（ポスター） | 特大の文字と黒帯で、デザインそのものを主役にする |
 | [`samples/overlap`](samples/overlap) | 実験（CSSの束） | 重ね・差分・縦書き・輪郭文字で、CSSの表現を束ねる |
+| [`samples/atelier`](samples/atelier) | 見せる（編集） | 写真の色調を統一し、切り欠きと重ねで見せる |
+| [`samples/zero`](samples/zero) | 実験（構成） | シュプレマティズムの平面と色面で組む |
+| [`samples/circle`](samples/circle) | 店舗（メニューボード） | 写真を円で切り抜き、メニューのように並べる |
 
 ## 構成
 

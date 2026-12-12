@@ -45,9 +45,10 @@
 .category-nav a {
   color: var(--muted); text-decoration: none;
   padding: 10px 2px; margin-right: 22px; font-size: .92rem; letter-spacing: .04em;
+  border-radius: 0;
 }
 .category-nav a[aria-current="page"] {
-  color: var(--accent); font-weight: 600;
+  color: var(--accent); background: none; font-weight: 600;
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 .site-menu { list-style: none; }

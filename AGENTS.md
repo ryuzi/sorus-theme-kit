@@ -20,7 +20,7 @@
   - `article_list`: `grid` / `list` / `magazine`
   - `doc_nav`: `true` / `false`（ドキュメント向けテーマだけ true）
   - `front_sidebar`: `true` / `false`
-- テーマID（= リポジトリ名）は `^[a-z0-9][a-z0-9_-]{0,40}$`。標準テーマのID（modern / tech / news / portal / portfolio）は使わない。
+- テーマID（= リポジトリ名）は `^[a-z0-9][a-z0-9_-]{0,40}$`。標準テーマのID（blog / site / docs / magazine / portfolio / shop）は使わない。
 
 ## theme.css の規則
 
@@ -30,7 +30,7 @@
 - 画像・フォントは `assets/` に置き、`url("assets/...")` の相対パスで参照する。配信できる拡張子のみ: css / png / jpg / jpeg / gif / webp / avif / svg / ico / woff / woff2 / ttf / otf。
 - セレクタは公開クラスとその子孫だけ（許可一覧は `tools/allowed_classes.txt`）。`h1`・`a`・`code` などの素の要素を単独で選ばない（`.prose h2` の形にする）。本文内の作者定義クラスは `.prose` の下でのみ追加可。
 - 触らない: `.skip-link`、`.visually-hidden`、`.theme-preview-*`、`.cms-lightbox*`。`display: none` で本文・メニュー・検索欄を隠さない。タブの `hidden` 要素を表示し直さない。
-- `.front-hero-btn` と `.front-hero-actions` はテンプレートで使われるが公開クラスではない。テーマからは触れない（本体の既定スタイルで表示される）。
+- `.front-hero-btn` / `.front-hero-btn--secondary` / `.front-hero-actions` は公開クラス（2026-12-12 に本体仕様へ追加された）。ヒーローのボタンも通常の部品として設計する。
 - minimal ヘッダーでは検索フォームが狭く、検索ボタンが潰れることがある。`.search-form button` に `white-space: nowrap; flex: none` を入れておくと安全。
 - centered ヘッダーでは、基本CSSの `.search-form { flex: 1 1 200px }` が縦並びのヘッダーで高さに効き、検索フォームが約200pxに伸びる不具合があった（SORUS本体側で修正済み）。古い SORUS では `.search-form input` と `.search-form button` に `height` を固定して回避する。
 - 色はなるべくトークン経由で書く。テーマ独自の色が要るときは `--<テーマID>-...` という接頭辞のカスタムプロパティを `:root` に足す。
@@ -56,7 +56,7 @@
 - 検証は普通の写真・写真なし記事・長いタイトルなど「実物」のコンテンツで行うと、素の実力が見える。
 - 技法（重ね、色帯、質感、色面など）はテーマごとに選び直す。前のテーマの様式を引きずらない。
 - 状態の端（画像なし、検索結果ゼロ、404、英語ページ）まで見ると破綻が減る。
-- **CSSの引き出しは広い。** 色・書体・罫だけで設計しないこと。仕様の範囲でも、グラデーション（地・文字への background-clip）、mix-blend-mode での写真と文字の重ね、輪郭文字（-webkit-text-stroke）、縦書き（writing-mode）、回転・ずらし（transform）、clip-path の切り欠き、filter での写真の白黒化・デュオトーン、mask のフェード、@keyframes の小さな動き、position: sticky、:nth-child のリズム、疑似要素の大きな装飾文字、などが使える。引き出しの多さが表現の上限を決める。作例 `samples/overlap` が束ねた実例。
+- **CSSの引き出しは広い。** 色・書体・罫だけで設計しないこと。仕様の範囲でも、グラデーション（地・文字への background-clip）、mix-blend-mode での写真と文字の重ね、輪郭文字（-webkit-text-stroke）、縦書き（writing-mode）、回転・ずらし（transform）、clip-path の切り欠き、filter での写真の白黒化・デュオトーン、mask のフェード、@keyframes の小さな動き、position: sticky、:nth-child のリズム、疑似要素の大きな装飾文字、data: URL の SVG フィルタ（紙質感・ゆがみ。本体仕様 §4 で公式の手段）、などが使える。加えて土台のテクニックとして、text-wrap: balance（見出し）/ pretty（本文）、color-mix() でトークンから階調を体系的に作ること（16進数を手で増やさない）、グラデーションで作る文様（青海波・市松・網点。写真がなくても面が作れる）、@supports による段階的強化（基本形を先に書き、対応ブラウザだけ強める）、組版の細部（font-feature-settings の等幅数字、line-break: strict、下線のオフセットと太さ）、:has() で子の状態から親を変えること、も標準装備として使う。文様と color-mix の実例は作例 `samples/overlap` と同じ作法で各テーマに落とせる（実証テーマ pattern-proof）。引き出しの多さが表現の上限を決める。作例 `samples/overlap` が束ねた実例。
 
 ## 制作の進め方（このキットの使い方）
 

@@ -24,8 +24,8 @@
 .site-title { font-size: 1.35rem; font-weight: 800; letter-spacing: .04em; color: var(--fg); text-decoration: none; }
 .search-form input { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--fg); }
 .search-form button { background: var(--accent); color: var(--accent-fg); border: none; border-radius: 999px; padding: 7px 18px; font-weight: 700; white-space: nowrap; flex: none; }
-.category-nav a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 11px 2px; margin-right: 24px; }
-.category-nav a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.category-nav a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 11px 2px; margin-right: 24px; border-radius: 0; }
+.category-nav a[aria-current="page"] { color: var(--accent); background: none; box-shadow: inset 0 -3px 0 var(--accent); }
 .site-menu { list-style: none; }
 .page-title { font-size: 1.9rem; font-weight: 800; letter-spacing: .02em; margin: 36px 0 18px; }
 .lead { color: var(--muted); line-height: 1.9; }
@@ -172,3 +172,12 @@
   .prose h2 { font-size: 1.35rem; }
   .doc-pager { flex-direction: column; }
 }
+
+/* --- builtin hardening: the card owns the geometry; media fills it --- */
+.card-grid--magazine .card{aspect-ratio:4/3}
+.card-grid--magazine .card:first-child{aspect-ratio:21/9}
+.card-grid--magazine .card-media{position:absolute;inset:0;aspect-ratio:auto}
+.card-grid--magazine .card-media img{width:100%;height:100%;object-fit:cover}
+.card-grid--magazine .card-media:not(:has(> img)){background:linear-gradient(140deg,var(--accent) 0%,var(--accent-soft) 78%)}
+.card-grid--magazine .card-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-grid--magazine .card-excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
