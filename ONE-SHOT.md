@@ -179,6 +179,7 @@
 - ヒーローのボタン（`.front-hero-btn`）は公開クラスではありません。触らないでください（本体の既定の見た目で表示されます）。
 - 一覧カードの中の `.badge` は横幅いっぱいに伸びることがあります。`.card .badge { align-self: flex-start }` を入れてください。画像のないカードの余白には `.card-media, .front-card-media, .related-article-media { background: var(--accent-soft) }` が馴染みます。
 - ヘッダーが minimal のときは検索ボタンが潰れることがあります。`.search-form button { white-space: nowrap; flex: none }` を入れてください。
+- ヘッダーが centered のとき、古い SORUS では検索フォームが縦に大きく伸びることがあります（本体側で修正済み）。伸びる場合は `.search-form input` と `.search-form button` に `height: 40px` を固定してください。
 - ジャンルがドキュメント以外でも、ドキュメント表示と本文の部品には最低限の見た目を付けてください（テーマを替えた人の記事が無地にならないためです）。
 - 禁止事項: `@import`、`@layer`、`color-scheme` プロパティ、外部URL（`http:`、`https:`、`//` で始まるもの）、JavaScript、絵文字。本文やメニューを `display: none` で隠すことも禁止です。
 - 文字と背景のコントラストは WCAG AA（4.5:1 以上）を守ってください。レシピの値は検証済みです。`--accent` を変えた場合は、`--bg`・`--surface`・`--accent-fg` との組み合わせを確かめてください。コントラスト比は各色の相対輝度から計算します（明るい方＋0.05 を暗い方＋0.05 で割る）。目分量ではなく、必ず計算して確かめてください。
