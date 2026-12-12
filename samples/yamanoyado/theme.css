@@ -210,3 +210,25 @@
   .card-grid--list .card-body { padding: 14px 0 0; }
   .doc-sidebar { border-right: none; padding-right: 0; }
 }
+
+/* 13. Flagship pass: alignment, focus, selection, search field */
+.site-header--minimal .header-inner { max-width: var(--content-width); margin: 0 auto; box-sizing: border-box; }
+::selection { background: var(--mark); }
+.search-form button:focus-visible,
+.search-form-large button:focus-visible,
+.category-nav a:focus-visible, .site-menu a:focus-visible, .card-title a:focus-visible,
+.toc a:focus-visible, .doc-tab:focus-visible, .doc-sidebar-links a:focus-visible,
+.pagination a:focus-visible, .gallery-more-button:focus-visible, .breadcrumb a:focus-visible,
+.site-footer a:focus-visible, .front-news-more a:focus-visible, .prose a:focus-visible {
+  outline: 1px solid var(--accent); outline-offset: 3px;
+}
+.search-form-large { border-bottom: none; padding-bottom: 0; }
+.search-form-large input {
+  border: none; border-bottom: 2px solid var(--fg); border-radius: 0;
+  background: none; outline: none; padding: 10px 2px;
+}
+.search-form-large input:focus { border-bottom-color: var(--accent); }
+.search-form input:focus { border-bottom-color: var(--accent); outline: none; }
+.search-form-large input:focus-visible { outline: none; }
+.search-form-large input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.article-title { font-size: 2.35rem; }
