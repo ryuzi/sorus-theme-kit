@@ -16,7 +16,7 @@ SORUS（Go製CMS）の見た目＝テーマを、生成AIで「なるべく一�
 ONE-SHOT.md で作れるテーマの作例が8件入っています。フォルダごと Zip にすれば、そのまま取り込めます。各作例の見た目は「見た目」列と、各フォルダの `preview-front.webp`（トップ）／`preview-list.webp`（記事一覧）で、SORUS に取り込む前に確認できます。
 
 | 作例 | ジャンル | 雰囲気 | 見た目 |
-| :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- |
 | [`samples/mono-portfolio`](samples/mono-portfolio) | ポートフォリオ | 作品集らしく静かに | <img src="samples/mono-portfolio/preview-front.webp" width="220"> |
 | [`samples/bungei`](samples/bungei) | ブログ（長文） | 文芸誌のように、読むこと自体を設計する | <img src="samples/bungei/preview-front.webp" width="220"> |
 | [`samples/yamanoyado`](samples/yamanoyado) | 店舗（旅館・民宿） | 生成りとオリーブで、静けさを設計する | <img src="samples/yamanoyado/preview-front.webp" width="220"> |
