@@ -30,7 +30,7 @@
 
 ##
 
-あなたは SORUS（Go製CMS）の公開サイト用テーマを作ります。
+あなたは SORUSの公開サイト用テーマを作ります。
 
 1. 最初にこのリポジトリの `AGENTS.md` と `recipes.md` を読み、その規則とレシピに従ってください。SORUS本体の仕様書 `docs/theme_development_spec.md` を参照できる場合はそちらが正本です。
 2. 作るファイルは `theme.json` と `theme.css`（と `README.md`）だけです。
