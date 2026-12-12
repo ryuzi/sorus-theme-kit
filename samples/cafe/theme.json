@@ -1,0 +1,7 @@
+{
+  "name": {"ja": "カフェ", "en": "Café"},
+  "description": {"ja": "カフェ・飲食店のための、クリームとコーヒー色の温かいテーマ。", "en": "A warm café theme in cream and coffee brown."},
+  "color_scheme": "light dark",
+  "order": 100,
+  "layout": {"header_style": "inline", "hero_layout": "centered", "article_list": "grid", "doc_nav": false, "front_sidebar": false}
+}

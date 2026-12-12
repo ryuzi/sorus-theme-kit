@@ -13,7 +13,7 @@ SORUS（Go製CMS）の見た目＝テーマを、生成AIで「なるべく一�
 
 ## 作例（samples/）
 
-ONE-SHOT.md で作れるテーマの作例が6つ入っています。フォルダごと Zip にすれば、そのまま取り込めます。
+ONE-SHOT.md で作れるテーマの作例が7つ入っています。フォルダごと Zip にすれば、そのまま取り込めます。
 
 | 作例 | ジャンル | 雰囲気 |
 | :--- | :--- | :--- |
@@ -23,6 +23,7 @@ ONE-SHOT.md で作れるテーマの作例が6つ入っています。フォル�
 | [`samples/vivid-magazine`](samples/vivid-magazine) | ブログ（画像主役） | 画像を主役に、大きく魅せる |
 | [`samples/bungei`](samples/bungei) | ブログ（長文） | 文芸誌のように、読むこと自体を設計する |
 | [`samples/yamanoyado`](samples/yamanoyado) | 店舗（旅館・民宿） | 生成りとオリーブで、静けさを設計する |
+| [`samples/cafe`](samples/cafe) | 店舗（カフェ） | クリームとコーヒー色で、温かさを設計する |
 
 ## 構成
 
@@ -33,7 +34,7 @@ ONE-SHOT.md で作れるテーマの作例が6つ入っています。フォル�
 | `AGENTS.md` | 制作する生成AIが従うルール集（SORUSのテーマ仕様の凝縮） |
 | `recipes.md` | ジャンル別の検証済みトークンセット（色を発明させないためのもの） |
 | `tools/validate.py` | 検証スクリプト。仕様違反とコントラスト不足を判定する |
-| `samples/` | 作例テーマ6つ |
+| `samples/` | 作例テーマ7つ |
 | `NOTES.md` | 制作と改善の記録 |
 
 検証の実行例:
