@@ -1,0 +1,7 @@
+{
+  "name": {"ja": "山の宿", "en": "Mountain Inn"},
+  "description": {"ja": "旅館・民宿のための、生成りとオリーブの静かなテーマ。", "en": "A quiet inn theme in ecru and olive."},
+  "color_scheme": "light dark",
+  "order": 100,
+  "layout": {"header_style": "minimal", "hero_layout": "centered", "article_list": "list", "doc_nav": false, "front_sidebar": false}
+}
