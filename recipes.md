@@ -98,7 +98,7 @@
 
 ### ブログ「マガジン」— 画像にタイトルを重ね、大きな見出しで魅せる
 
-`theme.json` の layout: `header_style: inline`、`hero_layout: split`、`article_list: magazine`。作例: `samples/vivid-magazine`
+`theme.json` の layout: `header_style: inline`、`hero_layout: split`、`article_list: magazine`。作例: SORUS 本体の標準テーマ「マガジン」
 
 ```css
 :root {
