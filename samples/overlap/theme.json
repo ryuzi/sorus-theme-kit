@@ -1,0 +1,7 @@
+{
+  "name": {"ja": "オーバーラップ", "en": "Overlap"},
+  "description": {"ja": "CSSの表現を重ねて使う、コラージュのようなテーマ。", "en": "A collage-like theme layering CSS techniques."},
+  "color_scheme": "light dark",
+  "order": 100,
+  "layout": {"header_style": "inline", "hero_layout": "stacked", "article_list": "grid", "doc_nav": false, "front_sidebar": false}
+}
