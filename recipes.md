@@ -92,6 +92,61 @@
 
 ---
 
+## 画像主役バリアント（方向が「映える」のとき）
+
+主レシピは「静か」方向。ユーザーが「映える／画像主役」を選んだら、こちらを使う。色だけでなく、レイアウト・画像の扱い・文字の大きさまで含めて1セット。
+
+### ブログ「マガジン」— 画像にタイトルを重ね、大きな見出しで魅せる
+
+`theme.json` の layout: `header_style: inline`、`hero_layout: split`、`article_list: magazine`。作例: `samples/vivid-magazine`
+
+```css
+:root {
+  --bg: #ffffff; --surface: #f4f4f2; --fg: #141414; --muted: #5f5f5c; --border: #e2e2de;
+  --accent: #bc3f0a; --accent-fg: #ffffff; --accent-soft: #fdeee6; --mark: #ffe58a;
+  --code-bg: #141414; --code-fg: #f4f4f2;
+  --font-body: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --font-heading: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --radius: 10px; --radius-lg: 14px; --content-width: 1280px; --prose-width: 740px;
+  --shadow: 0 10px 30px rgba(20, 20, 20, .10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111; --surface: #1c1c1c; --fg: #f5f5f3; --muted: #a9a9a5; --border: #333331;
+    --accent: #ff8a50; --accent-fg: #111111; --accent-soft: #3a2417; --mark: #6b5a16;
+    --code-bg: #000000; --code-fg: #f5f5f3;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  }
+}
+```
+
+画像と文字の扱い（このバリアントの本体）:
+
+- ヒーロー: `.front-hero .article-title` は 3rem 級、画像は角丸＋幅いっぱい。
+- magazine 一覧: `.card` を相対配置にし、`.card-body` を画像の下部に重ねる（`position: absolute` ＋下から濃くなる `linear-gradient`）。タイトルは白文字 1.3rem 級。画像は `aspect-ratio: 16 / 10`。
+- バッジは `--accent` 地に白文字のピル。影は `--shadow` をカードに使う。
+- 画像のないカードでも崩れないよう、メディア領域には `--accent-soft` の背景を当てる。
+
+`--accent` の差し替え候補（ライト側、検証済み）: 深緑 `#1e6b3a`、青 `#1d4e9e`（どちらも `--accent-fg: #ffffff` のまま）
+
+### ドキュメント「ショーケース」— 入口を大きく見せ、中は端正に
+
+トークンは「クリア」と同じ（コントラスト検証済み）。変えるのは形だけ: `--radius: 8px`、`--radius-lg: 12px`、`--content-width: 1280px`、`--shadow: 0 8px 24px rgba(23, 34, 43, .08)`（ダークは `0 8px 24px rgba(0, 0, 0, .4)`）。
+
+- layout: `hero_layout: split` にし、トップのヒーロー画像と見出し（2.4rem 級）を大きく取る。
+- トップのカード（`.front-card`）は画像 16/10＋影ありで「入口」として見せる。本文ページとサイドバーの密度は「クリア」のまま崩さない。
+
+### ポートフォリオ「ギャラリー」— 作品画像をさらに大きく
+
+トークンは「モノ」と同じ。変えるのは幅と画像の扱いだけ: `--content-width: 1320px`。
+
+- layout は「モノ」と同じ（minimal / split / grid）。
+- カード画像は `aspect-ratio: 4 / 3` のまま余白（gap）を 32px 級に広げ、1点ずつを大きく見せる。ヒーロー画像は幅いっぱい。
+- テーマ側の色はモノクロのまま。色は作品に担わせる原則は変えない。
+
+---
+
 ## 色を変えるときの原則
 
 - ライトとダークは別々に考える。ダークでは `--accent` を明るくし、`--accent-fg` を暗色に反転させるのが基本形。
