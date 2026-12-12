@@ -13,7 +13,7 @@ SORUS（Go製CMS）の見た目＝テーマを、生成AIで「なるべく一�
 
 ## 作例（samples/）
 
-ONE-SHOT.md で作れるテーマの作例が8件入っています。フォルダごと Zip にすれば、そのまま取り込めます。各作例の見た目は「見た目」列と、各フォルダの `preview-front.webp`（トップ）／`preview-list.webp`（記事一覧）で、SORUS に取り込む前に確認できます。
+ONE-SHOT.md で作れるテーマの作例が9件入っています。フォルダごと Zip にすれば、そのまま取り込めます。各作例の見た目は「見た目」列と、各フォルダの `preview-front.webp`（トップ）／`preview-list.webp`（記事一覧）で、SORUS に取り込む前に確認できます。
 
 | 作例 | ジャンル | 雰囲気 | 見た目 |
 | :--- | :--- | :--- | :--- |
@@ -25,6 +25,7 @@ ONE-SHOT.md で作れるテーマの作例が8件入っています。フォル�
 | [`samples/atelier`](samples/atelier) | 見せる（編集） | 写真の色調を統一し、切り欠きと重ねで見せる | <img src="samples/atelier/preview-front.webp" width="220"> |
 | [`samples/zero`](samples/zero) | 実験（構成） | シュプレマティズムの平面と色面で組む | <img src="samples/zero/preview-front.webp" width="220"> |
 | [`samples/circle`](samples/circle) | 店舗（メニューボード） | 写真を円で切り抜き、メニューのように並べる | <img src="samples/circle/preview-front.webp" width="220"> |
+| [`samples/sorus`](samples/sorus) | ブログ（記録） | 葉の裏の胞子嚢群のように、小さな記録が茎に沿って積もっていく | <img src="samples/sorus/preview-front.webp" width="220"> |
 
 ## SORUS の標準テーマについて
 
@@ -39,7 +40,7 @@ SORUS に最初から入っている標準テーマ（ブログ／ドキュメ�
 | `AGENTS.md` | 制作する生成AIが従うルール集（SORUSのテーマ仕様の凝縮） |
 | `recipes.md` | ジャンル別の検証済みトークンセット（色を発明させないためのもの） |
 | `tools/validate.py` | 検証スクリプト。仕様違反とコントラスト不足を判定する |
-| `samples/` | 作例テーマ8件（各作例にプレビュー画像つき） |
+| `samples/` | 作例テーマ9件（各作例にプレビュー画像つき） |
 | `NOTES.md` | 制作と改善の記録 |
 
 検証の実行例:
