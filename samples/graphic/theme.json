@@ -1,0 +1,7 @@
+{
+  "name": {"ja": "グラフィック", "en": "Graphic"},
+  "description": {"ja": "ポスターのように見せる、ビジュアル主導のテーマ。", "en": "A poster-like, visually led theme."},
+  "color_scheme": "light dark",
+  "order": 100,
+  "layout": {"header_style": "inline", "hero_layout": "stacked", "article_list": "grid", "doc_nav": false, "front_sidebar": false}
+}
