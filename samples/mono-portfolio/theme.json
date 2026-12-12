@@ -1,19 +1,19 @@
 {
+  "color_scheme": "light dark",
+  "description": {
+    "ja": "色は写真の中だけにある、白壁の画廊のようなモノクロのテーマ。",
+    "en": "A monochrome gallery theme; colour lives only in the photographs."
+  },
+  "layout": {
+    "article_list": "grid",
+    "doc_nav": false,
+    "front_sidebar": false,
+    "header_style": "minimal",
+    "hero_layout": "centered"
+  },
   "name": {
     "ja": "モノ・ポートフォリオ",
     "en": "Mono Portfolio"
   },
-  "description": {
-    "ja": "テーマはモノクロに徹し、作品そのものに色を担わせるポートフォリオテーマ",
-    "en": "A portfolio theme that stays monochrome so the works themselves carry the colour."
-  },
-  "color_scheme": "light dark",
-  "order": 120,
-  "layout": {
-    "header_style": "minimal",
-    "hero_layout": "split",
-    "article_list": "grid",
-    "doc_nav": false,
-    "front_sidebar": false
-  }
+  "order": 120
 }

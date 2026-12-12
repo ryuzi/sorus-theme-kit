@@ -18,19 +18,17 @@ SORUSの見た目＝テーマを、生成AIで「なるべく一発で」作る�
 
 ## 作例（samples/）
 
-ONE-SHOT.md で作れるテーマの作例が9件入っています。フォルダごと Zip にすれば、そのまま取り込めます。各作例の見た目は「見た目」列と、各フォルダの `preview-front.webp`（トップ）／`preview-list.webp`（記事一覧）で、SORUS に取り込む前に確認できます。
+ONE-SHOT.md で作れるテーマの作例が7件入っています。どの作例も、ONE-SHOT.md だけを渡した生成AIが作った案の中から選ばれたものです。フォルダごと Zip にすれば、そのまま取り込めます。各作例の見た目は「見た目」列と、各フォルダの `preview-front.webp`（トップ）／`preview-list.webp`（記事一覧）で、SORUS に取り込む前に確認できます。
 
 | 作例 | 用途 | 雰囲気 | 見た目 |
 | :--- | :--- | :--- | :--- |
-| [`samples/mono-portfolio`](samples/mono-portfolio) | 写真・作品 | 作品集らしく静かに | <img src="samples/mono-portfolio/preview-front.webp" width="220"> |
-| [`samples/bungei`](samples/bungei) | ブログ | 文芸誌のように、読むこと自体を設計する | <img src="samples/bungei/preview-front.webp" width="220"> |
-| [`samples/yamanoyado`](samples/yamanoyado) | お店・宿 | 生成りとオリーブで、静けさを設計する | <img src="samples/yamanoyado/preview-front.webp" width="220"> |
-| [`samples/graphic`](samples/graphic) | ブログ | 特大の文字と黒帯で、デザインそのものを主役にする | <img src="samples/graphic/preview-front.webp" width="220"> |
-| [`samples/overlap`](samples/overlap) | ブログ | 写真と大きな文字が重なり合う、遊びのある大胆な見た目 | <img src="samples/overlap/preview-front.webp" width="220"> |
-| [`samples/atelier`](samples/atelier) | 写真・作品 | 色味をそろえた写真を、少し重ねて並べる見せ方 | <img src="samples/atelier/preview-front.webp" width="220"> |
-| [`samples/zero`](samples/zero) | ブログ | 赤と黒の大きな色面で組む、ポスターのように強い見た目 | <img src="samples/zero/preview-front.webp" width="220"> |
-| [`samples/circle`](samples/circle) | お店・宿 | 写真を円で切り抜き、メニューのように並べる | <img src="samples/circle/preview-front.webp" width="220"> |
-| [`samples/sorus`](samples/sorus) | ブログ | 葉の裏の胞子嚢群のように、小さな記録が茎に沿って積もっていく | <img src="samples/sorus/preview-front.webp" width="220"> |
+| [`samples/bungei`](samples/bungei) | ブログ | 文芸誌のように、読むこと自体が心地よい | <img src="samples/bungei/preview-front.webp" width="220"> |
+| [`samples/uraba`](samples/uraba) | ブログ | 葉の裏のように静かで、記録が茎と点で整う | <img src="samples/uraba/preview-front.webp" width="220"> |
+| [`samples/overlap`](samples/overlap) | ブログ | 写真とパネルが傾いて重なる、遊びのあるコラージュ | <img src="samples/overlap/preview-front.webp" width="220"> |
+| [`samples/yamanoyado`](samples/yamanoyado) | お店・宿 | 明朝と細い罫で組む、静かで温かい宿 | <img src="samples/yamanoyado/preview-front.webp" width="220"> |
+| [`samples/vitrine`](samples/vitrine) | お店・宿 | 写真を額装して並べる、ショーケースのようなお店 | <img src="samples/vitrine/preview-front.webp" width="220"> |
+| [`samples/atelier`](samples/atelier) | 写真・作品 | テラコッタの色味でそろえた、作品の並び | <img src="samples/atelier/preview-front.webp" width="220"> |
+| [`samples/mono-portfolio`](samples/mono-portfolio) | 写真・作品 | 色は写真の中だけにある、白壁の画廊 | <img src="samples/mono-portfolio/preview-front.webp" width="220"> |
 
 ## SORUS の標準テーマについて
 
@@ -45,7 +43,7 @@ SORUS に最初から入っている標準テーマ（ブログ／ドキュメ�
 | `AGENTS.md` | 制作する生成AIが従うルール集 |
 | `recipes.md` | 用途・雰囲気ごとの、配色と書体の見本集 |
 | `tools/validate.py` | 検証スクリプト。仕様違反とコントラスト不足を判定する |
-| `samples/` | 作例テーマ9件（各作例にプレビュー画像つき） |
+| `samples/` | 作例テーマ7件（各作例にプレビュー画像つき） |
 | `NOTES.md` | 制作と改善の記録 |
 
 検証の実行例:

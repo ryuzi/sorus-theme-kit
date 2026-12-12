@@ -1,0 +1,19 @@
+{
+  "color_scheme": "light dark",
+  "description": {
+    "ja": "写真をマット額装で並べる、ショーケースのようなテーマ。",
+    "en": "Photographs presented like a showcase, each in a mat frame."
+  },
+  "layout": {
+    "article_list": "grid",
+    "doc_nav": false,
+    "front_sidebar": false,
+    "header_style": "minimal",
+    "hero_layout": "split"
+  },
+  "name": {
+    "ja": "ヴィトリーヌ",
+    "en": "Vitrine"
+  },
+  "order": 100
+}

@@ -1,7 +1,19 @@
 {
-  "name": {"ja": "アトリエ", "en": "Atelier"},
-  "description": {"ja": "写真の色調を統一し、切り欠きと重ねで見せる編集的なテーマ。", "en": "An editorial theme with graded photos, notches and overlaps."},
   "color_scheme": "light dark",
-  "order": 100,
-  "layout": {"header_style": "inline", "hero_layout": "split", "article_list": "magazine", "doc_nav": false, "front_sidebar": false}
+  "description": {
+    "ja": "テラコッタで色味をそろえ、写真にずらした額縁を重ねるテーマ。",
+    "en": "Works unified in terracotta tones, photos layered over offset frames."
+  },
+  "layout": {
+    "article_list": "grid",
+    "doc_nav": false,
+    "front_sidebar": false,
+    "header_style": "inline",
+    "hero_layout": "centered"
+  },
+  "name": {
+    "ja": "アトリエ",
+    "en": "Atelier"
+  },
+  "order": 120
 }

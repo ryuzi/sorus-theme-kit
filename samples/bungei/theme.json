@@ -1,7 +1,19 @@
 {
-  "name": {"ja": "文芸", "en": "Bungei"},
-  "description": {"ja": "長文を読むための文芸誌テーマ。", "en": "A literary magazine theme built for long-form reading."},
   "color_scheme": "light dark",
-  "order": 100,
-  "layout": {"header_style": "centered", "hero_layout": "split", "article_list": "list", "doc_nav": false, "front_sidebar": false}
+  "description": {
+    "ja": "紙色と明朝、二重罫で組む文芸誌のようなテーマ。",
+    "en": "A literary-magazine theme in paper tones, serif type and double rules."
+  },
+  "layout": {
+    "article_list": "list",
+    "doc_nav": false,
+    "front_sidebar": false,
+    "header_style": "inline",
+    "hero_layout": "stacked"
+  },
+  "name": {
+    "ja": "文芸",
+    "en": "Bungei"
+  },
+  "order": 100
 }

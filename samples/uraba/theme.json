@@ -1,0 +1,19 @@
+{
+  "color_scheme": "light dark",
+  "description": {
+    "ja": "葉裏の淡緑に、茎の線と胞子の点で記録を整えるテーマ。",
+    "en": "Records arranged on pale leaf-green, along a stem line with spore dots."
+  },
+  "layout": {
+    "article_list": "list",
+    "doc_nav": false,
+    "front_sidebar": false,
+    "header_style": "centered",
+    "hero_layout": "stacked"
+  },
+  "name": {
+    "ja": "葉裏",
+    "en": "Uraba"
+  },
+  "order": 100
+}

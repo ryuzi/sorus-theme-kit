@@ -1,7 +1,19 @@
 {
-  "name": {"ja": "山の宿", "en": "Mountain Inn"},
-  "description": {"ja": "旅館・民宿のための、生成りとオリーブの静かなテーマ。", "en": "A quiet inn theme in ecru and olive."},
   "color_scheme": "light dark",
-  "order": 100,
-  "layout": {"header_style": "minimal", "hero_layout": "centered", "article_list": "list", "doc_nav": false, "front_sidebar": false}
+  "description": {
+    "ja": "全編明朝と細い罫で組む、静かで温かい宿のテーマ。",
+    "en": "A quiet, warm inn theme set in serif type with fine rules."
+  },
+  "layout": {
+    "article_list": "list",
+    "doc_nav": false,
+    "front_sidebar": false,
+    "header_style": "minimal",
+    "hero_layout": "centered"
+  },
+  "name": {
+    "ja": "山の宿",
+    "en": "Mountain Inn"
+  },
+  "order": 100
 }
