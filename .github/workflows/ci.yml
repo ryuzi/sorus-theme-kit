@@ -1,0 +1,46 @@
+# main への PR と main への push で全作例の tools/validate.py と skill/ の生成一致を確かめる。
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# 同じ PR に新しい push が来たら、古い実行を止める（main への push は止めない）。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: validate samples
+        run: |
+          for d in samples/*/; do
+            echo "==> $d"
+            python3 tools/validate.py "$d"
+          done
+
+      - name: check skill sync
+        run: |
+          python3 tools/build_skill.py
+          git diff --exit-code -- skill/
+          untracked="$(git status --short -- skill/)"
+          if [ -n "$untracked" ]; then
+            echo "skill/ に未追跡または未コミットの差分があります:"
+            echo "$untracked"
+            exit 1
+          fi
